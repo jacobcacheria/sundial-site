@@ -7,6 +7,12 @@
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#241C3A">
 <title>sundial</title>
+<!-- Static on purpose: the same for every link, so a preview never says whose it is. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="sundial">
+<meta property="og:title" content="someone wants to add you on sundial">
+<meta property="og:description" content="a little private app for the people you keep closest. you and your friends see each other's golden hour, once yours is out.">
+<meta name="twitter:card" content="summary">
 <style>
   :root {
     --sky: #241c3a;
@@ -30,11 +36,46 @@
     padding: max(48px, env(safe-area-inset-top)) 16px max(32px, env(safe-area-inset-bottom));
   }
   main { width: 100%; max-width: 400px; text-align: center; }
+  /* Their sky (Jacob, 2026-12-19, the sunrise home): their sun rising over the
+     horizon, an arc over it, and an empty dashed planet saved for you on it. */
+  .sky {
+    position: relative; width: 240px; height: 132px; margin: 0 auto 26px;
+    overflow: hidden;
+    border-bottom: 2px solid rgba(242, 185, 92, 0.55);
+  }
+  .arc {
+    position: absolute; left: 50%; bottom: -120px;
+    width: 224px; height: 224px; margin-left: -112px; border-radius: 50%;
+    border: 1.5px solid rgba(255, 255, 255, 0.22);
+  }
+  .arc.wide {
+    width: 300px; height: 300px; margin-left: -150px; bottom: -168px;
+    border: 2px dashed rgba(242, 185, 92, 0.45);
+  }
   .sun {
-    width: 72px; height: 72px; margin: 0 auto 24px; border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #ffe7b0, var(--honey) 60%, var(--amber));
+    position: absolute; left: 50%; bottom: -46px;
+    width: 104px; height: 104px; margin-left: -52px; border-radius: 50%;
+    background: radial-gradient(circle at 50% 30%, #ffe7b0, var(--honey) 60%, var(--amber));
     box-shadow: 0 0 44px rgba(242, 185, 92, 0.65);
   }
+  .planet {
+    position: absolute; left: 34px; top: 50px; width: 22px; height: 22px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #f4c9a0, #c46a4a 70%, #7a3a35);
+  }
+  .yours {
+    position: absolute; right: 6px; top: 14px; width: 40px; height: 40px; border-radius: 50%;
+    background: rgba(20, 16, 28, 0.85);
+    box-shadow: 0 0 16px rgba(242, 185, 92, 0.5);
+    border: 2px dashed var(--honey);
+    color: var(--honey); font-size: 12px; font-weight: 700; line-height: 32px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .sun { animation: rise 2.4s ease-out both; }
+    .yours { animation: glow 2.6s ease-in-out 1s infinite alternate; }
+  }
+  @keyframes rise { from { transform: translateY(40px); opacity: 0.4; } to { transform: none; opacity: 1; } }
+  @keyframes glow { from { box-shadow: 0 0 6px rgba(242, 185, 92, 0.3); }
+                    to { box-shadow: 0 0 22px rgba(242, 185, 92, 0.75); } }
   h1 { font-size: 26px; line-height: 1.2; margin: 0 0 10px; }
   p { margin: 0 0 22px; color: var(--soft); font-size: 15px; }
   .button {
@@ -58,18 +99,26 @@
     font: 12.5px/1.4 ui-monospace, Menlo, monospace; text-transform: none;
     word-break: break-all; user-select: all; -webkit-user-select: all;
   }
+  .only { margin: 4px 0 0; font-size: 13px; opacity: 0.8; }
   [hidden] { display: none !important; }
 </style>
 </head>
 <body>
 <main>
-  <div class="sun" aria-hidden="true"></div>
-  <h1 id="title">someone wants to share their golden hours with you</h1>
-  <p id="about">sundial is a little private app for the people you keep closest. once a day, sundial asks for a photo of right now, and you see theirs once you've beamed yours.</p>
-  <a class="button" id="open" hidden>open in sundial</a>
-  <a class="button quiet" id="store" href="https://apps.apple.com/us/app/sundial/id6781439817">get sundial on the app store</a>
+  <div class="sky" aria-hidden="true">
+    <div class="arc wide"></div>
+    <div class="arc"></div>
+    <div class="sun"></div>
+    <div class="planet"></div>
+    <div class="yours">you</div>
+  </div>
+  <h1 id="title">someone wants to add you on sundial</h1>
+  <p id="about">sundial is a little private app for the people you keep closest. once a day, sundial asks for a photo of right now. you and your friends see each other's, once yours is out.</p>
+  <a class="button" id="store" href="https://apps.apple.com/us/app/sundial/id6781439817">get sundial on the app store</a>
+  <a class="button quiet" id="open" hidden>open in sundial</a>
+  <p class="only">sundial is for iphone.</p>
   <section class="carry" id="carry" hidden>
-    <p>new to sundial? iphones drop a link on the way through the app store, so copy this first. then in sundial, go to settings, stars, paste a link.</p>
+    <p>new to sundial? iphones drop a link on the way through the app store. once it's in, tap their link or scan their code again, or copy it now, then in sundial go to settings, your friends, paste a link.</p>
     <code id="link"></code>
     <button class="button quiet" id="copy" type="button">copy the link</button>
   </section>
